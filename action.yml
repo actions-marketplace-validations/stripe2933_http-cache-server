@@ -1,0 +1,17 @@
+name: http-cache-server
+
+description: Run a local HTTP server backed by actions/cache for storing and restoring cached files by key.
+
+inputs:
+  port:
+    description: Port number
+    required: true
+
+  cacheDir:
+    description: Directory for the temporary cache files to be stored
+    required: false
+    default: ${{ runner.temp }}/http-cache-server
+
+runs:
+  using: node24
+  main: dist/index.js
